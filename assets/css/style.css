@@ -1,0 +1,526 @@
+:root {
+    --bg: #4489c0;
+    --panel: #fffaf0;
+    --ink: #f2f0ef;
+    --muted: #6b756f;
+    --felt: #689ddd;
+    --ball: #f6efe0;
+    --red: #422ac8;
+    --brass: #027de5;
+    --line: #f4f3f2;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e1f1a;
+        --panel: #f2f0ef;
+        --ink: #f2ead6;
+        --muted: #a3b1a9;
+        --felt: #4489c0;
+        --line: #027de5;
+        --brass: #689ddd;
+        color-scheme: dark;
+    }
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Rubik", system-ui, sans-serif;
+    line-height: 1.4;
+}
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+    text-align: center;
+}
+.top {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--felt);
+    border-radius: 20px;
+    padding: 20px;
+    color: #f2ead6;
+}
+.ball {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--ball) 55%, #422ac8);
+    color: #422ac8;
+    display: grid;
+    place-items: center;
+    font-size: 4.2rem;
+    font-weight: 800;
+    border: 4px solid var(--red);
+    box-shadow:
+        inset 0 0 0 6px var(--ball),
+        0 6px 16px #027de5;
+}
+.ball.pop {
+    animation: pop 5s ease-out;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.4) rotate(-40deg);
+        opacity: 0.2;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ball.pop {
+        animation: none;
+    }
+}
+.bombo {
+    container-type: inline-size;
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 8px solid var(--brass);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.28));
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+}
+.bombo .rot {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.16) 0 1.5deg, transparent 1.5deg 30deg);
+}
+.bombo .b {
+    position: absolute;
+    width: 16cqw;
+    height: 16cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #00000034, var(--c) 70%);
+}
+.bombo.girando .rot {
+    animation: giro 1.1s linear infinite;
+}
+.bombo.girando .b {
+    animation: rebote var(--dur) ease-in-out infinite alternate;
+}
+@keyframes giro {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes rebote {
+    to {
+        transform: translate(var(--dx), var(--dy));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bombo.girando .rot,
+    .bombo.girando .b {
+        animation: none;
+    }
+}
+.ctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+button {
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    background: var(--brass);
+    color: #1b1608;
+}
+button.bingo {
+    background: var(--red);
+    color: #fff;
+    font-weight: 800;
+}
+button.alt {
+    background: transparent;
+    color: inherit;
+    border: 1.5px solid currentColor;
+}
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+.info {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+.last {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+.last span {
+    background: var(--ball);
+    color: #23302b;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+h2 {
+    font-size: 1.1rem;
+    margin: 22px 0 8px;
+}
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+.board div {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    font-size: clamp(0.75rem, 2.6vw, 1rem);
+    color: var(--muted);
+}
+.board div.on {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+}
+.board div.now {
+    outline: 3px solid var(--brass);
+}
+@media (max-width: 560px) {
+    .top {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+    .ctl,
+    .last {
+        justify-content: center;
+    }
+    .ball,
+    .bombo {
+        width: 120px;
+        height: 120px;
+    }
+    .ball {
+        font-size: 3.3rem;
+    }
+}
+
+/* Botón con aspecto de enlace */
+a.btn {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+    border: 1.5px solid currentColor;
+    color: inherit;
+}
+a.btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Pantalla reflejo: bola actual grande a la izquierda, tablero a la derecha */
+.espejo main {
+    max-width: none;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3vw;
+    align-items: center;
+    padding: 24px;
+}
+.espejo .ball {
+    width: min(100%, calc(100vh - 48px));
+    height: auto;
+    aspect-ratio: 1;
+    justify-self: center;
+    font-size: min(18vw, 42vh);
+    border-width: min(1.6vw, 3.2vh);
+    box-shadow:
+        inset 0 0 0 min(1.6vw, 3.2vh) var(--ball),
+        0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.espejo .ball,
+.espejo .bombo {
+    grid-column: 1;
+    grid-row: 1;
+}
+.espejo .board {
+    grid-column: 2;
+    grid-row: 1;
+}
+.espejo .bombo {
+    display: none;
+    width: min(100%, calc(100vh - 48px));
+    height: auto;
+    aspect-ratio: 1;
+    justify-self: center;
+    border-width: min(1.6vw, 3.2vh);
+}
+.espejo.revolviendo .bombo {
+    display: block;
+}
+.espejo.revolviendo .ball {
+    display: none;
+}
+#sonidoBtn {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    opacity: 0.65;
+}
+.espejo .board {
+    gap: 8px;
+    width: min(100%, calc((100vh - 48px) * 10 / 9));
+    justify-self: center;
+}
+.espejo .board div {
+    font-size: clamp(1rem, min(2.6vw, 4.4vh), 3rem);
+    border-radius: 12px;
+}
+
+/* Cartel de bingo en la pantalla espejo */
+.bingo-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: rgba(10, 43, 35, 0.95);
+    color: #f2ead6;
+}
+.espejo.cantando .bingo-overlay {
+    display: grid;
+    animation: aparece 0.4s ease-out;
+}
+@keyframes aparece {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.bingo-texto {
+    position: relative;
+    padding: 0 4vw;
+}
+.bingo-titulo {
+    display: flex;
+    justify-content: center;
+    font-weight: 800;
+    font-size: min(20vw, 34vh);
+    line-height: 1.05;
+    color: var(--ball);
+    text-shadow:
+        0.04em 0.06em 0 var(--red),
+        0 0 0.3em rgba(137, 173, 236, 0.7);
+}
+.bingo-titulo span {
+    display: inline-block;
+    animation: salto 1s ease-in-out infinite;
+}
+.bingo-titulo span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+.bingo-titulo span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+.bingo-titulo span:nth-child(4) {
+    animation-delay: 0.3s;
+}
+.bingo-titulo span:nth-child(5) {
+    animation-delay: 0.4s;
+}
+.bingo-titulo span:nth-child(6) {
+    animation-delay: 0.5s;
+}
+.bingo-titulo span:nth-child(7) {
+    animation-delay: 0.6s;
+}
+@keyframes salto {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    30% {
+        transform: translateY(-4vh) scale(1.1);
+    }
+}
+.bingo-sub {
+    margin: 0.4em 0 0;
+    font-size: clamp(1.6rem, 5vw, 4.5rem);
+    font-weight: 600;
+    color: var(--brass);
+}
+.bingo-esp {
+    margin: 0.3em 0 0;
+    font-size: clamp(1.2rem, 3.6vw, 3.2rem);
+}
+.puntos i {
+    font-style: normal;
+    animation: parpadeo 1.2s infinite;
+}
+.puntos i:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.puntos i:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes parpadeo {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+.confeti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.confeti span {
+    position: absolute;
+    top: -5vh;
+    width: 1.2vmin;
+    height: 2.4vmin;
+    animation: cae var(--t) linear var(--d) infinite;
+}
+@keyframes cae {
+    to {
+        transform: translateY(110vh) rotate(var(--r));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .espejo.cantando .bingo-overlay,
+    .bingo-titulo span,
+    .puntos i,
+    .confeti span {
+        animation: none;
+    }
+    .puntos i {
+        opacity: 1;
+    }
+}
+
+/* Bola en 3D en la pantalla espejo: esfera con luz, sombra y pegatina con el número que gira */
+.espejo .ball {
+    container-type: inline-size;
+    position: relative;
+    border: 0;
+    color: #027de5;
+    background: radial-gradient(circle at 35% 30%, #4489c0 0, #027de5 40%, #689ddd 75%, #f2f0ef 100%);
+    box-shadow: 0 5vh 4vh -2vh rgba(0, 0, 0, 0.55);
+}
+.espejo .ball::before {
+    content: "";
+    position: absolute;
+    left: 17%;
+    top: 9%;
+    width: 30%;
+    height: 18%;
+    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%);
+    transform: rotate(-35deg);
+    filter: blur(0.4vmin);
+}
+.espejo .ball::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.28) 78%, rgba(0, 0, 0, 0.5) 100%);
+}
+.espejo .ball .num {
+    width: 52cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32cqw;
+    font-weight: 800;
+    line-height: 1;
+    background: radial-gradient(circle at 40% 35%, #fff 0, #f3ead3 65%, #d5c8a2 100%);
+    box-shadow: inset 0 0 0 1.2cqw rgba(0, 0, 0, 0.1);
+    backface-visibility: hidden;
+    transform: perspective(300cqw) rotateY(0) translateZ(50cqw);
+}
+.espejo .ball.pop {
+    animation: entra-bola 0.9s cubic-bezier(0.25, 1.4, 0.5, 1);
+}
+.espejo .ball.pop .num {
+    animation: gira-bola 2s ease-out;
+}
+@keyframes entra-bola {
+    from {
+        transform: translateY(-25vh) scale(0.6);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+@keyframes gira-bola {
+    from {
+        transform: perspective(300cqw) rotateY(-720deg) translateZ(50cqw);
+    }
+    to {
+        transform: perspective(300cqw) rotateY(0) translateZ(50cqw);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .espejo .ball.pop,
+    .espejo .ball.pop .num {
+        animation: none;
+    }
+}
