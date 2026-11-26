@@ -1,3 +1,3 @@
 Ven a jugar Bingo !!!!
 
-sitio: https://cristialvarez.github.io/bingo/
+sitio: https://cristialvarez.github.io/bingo2/
